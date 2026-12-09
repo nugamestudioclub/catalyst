@@ -21,6 +21,9 @@ public class ButtonController : MonoBehaviour
     [Tooltip("{0} = energy per second")]
     public string energyPerSecFormat = "Energy Per Second: {0}";
 
+    public Transform incrementTextPos;
+    public IncrementText incrementText;
+    
     private int _energy;
     private int _energyPerClick;
 
@@ -60,6 +63,7 @@ public class ButtonController : MonoBehaviour
     {
         _energy += amount;
         UpdateEnergyText();
+        CreateIncrementText(amount);
     }
 
     public int GetEnergy()
@@ -92,5 +96,12 @@ public class ButtonController : MonoBehaviour
         if (!energyPerSecText) return;
 
         energyPerSecText.text = string.Format(energyPerSecFormat, perSec);
+    }
+
+    private void CreateIncrementText(int amount)
+    {
+        var text = Instantiate(incrementText, parent:transform);
+        text.transform.position = incrementTextPos.position;
+        text.Trigger(amount);
     }
 }
