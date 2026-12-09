@@ -100,6 +100,8 @@ public class ButtonController : MonoBehaviour
 
     private void CreateIncrementText(int amount)
     {
+        if (!incrementText) return;
+        
         var text = Instantiate(incrementText, parent:transform);
         text.transform.position = incrementTextPos.position;
         text.Trigger(amount);
